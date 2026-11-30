@@ -409,7 +409,7 @@ action_status() {
 }
 
 # =============================================================================
-# NEW FUNCTION: View Log File - Scrollable & Live)
+# NEW FUNCTION: View Log File Scrollable & Live)
 # =============================================================================
 
 action_logs() {
@@ -1222,17 +1222,6 @@ action_alsamixer() {
         if ! alsamixer; then
             show_result "Error" "Failed to launch Alsamixer.\n\nNo default sound card detected."
             return 1
-        fi
-    fi
-
-    # 3. Save Settings
-    if ! command -v alsactl &>/dev/null; then
-        show_result "Warning" "Alsamixer settings changed, but 'alsactl' is missing.\nSettings might be lost on reboot."
-    else
-        if sudo alsactl store; then
-            show_result "Success" "Alsamixer settings have been saved."
-        else
-            show_result "Error" "Failed to save settings with alsactl."
         fi
     fi
 }
